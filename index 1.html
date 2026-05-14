@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>StudyNest Premium — Образовательная платформа</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #818cf8;
+            --primary-dark: #3730a3;
+            --secondary: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #06b6d4;
+            --dark: #0f172a;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ========== ПРЕМИУМ АНИМИРОВАННЫЙ ФОН ========== */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 10s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+
+        /* Частицы */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatParticle linear infinite;
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Glassmorphism эффект */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transition: all 0.3s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark .glass-card,
+        body.dark .navbar,
+        body.dark .course-card,
+        body.dark .modal-content,
+        body.dark .mobile-menu {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark .animated-bg {
+            background: linear-gradient(135deg, #1e1b4b 0%, #2e1065 50%, #4c1d95 100%);
+        }
+
+        /* Навбар */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 0.8rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            cursor: pointer;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .version-toggle {
+            display: flex;
+            gap: 0.3rem;
+            background: var(--gray-200);
+            border-radius: 40px;
+            padding: 0.2rem;
+        }
+
+        .version-btn {
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            background: transparent;
+        }
+
+        .version-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 8px rgba(79,70,229,0.3);
+        }
+
+        .search-wrapper {
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.7rem 1rem 0.7rem 2.5rem;
+            border-radius: 40px;
+            border: 1px solid var(--gray-200);
+            background: var(--gray-100);
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79,70,229,0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0.3rem;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .mobile-menu.show {
+            display: flex;
+        }
+
+        .mobile-menu .nav-btn {
+            width: 100%;
+            text-align: center;
+            padding: 0.8rem;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            color: var(--gray-700);
+            font-size: 0.9rem;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--gray-100);
+            padding: 0.2rem 0.8rem 0.2rem 0.4rem;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .user-name {
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .user-name { display: inline; }
+        }
+
+        .level-badge {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            padding: 0.15rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Сетка курсов */
+        .course-grid {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        body.desktop .course-grid {
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        }
+
+        body.mobile .course-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .course-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.2);
+        }
+
+        .course-image {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin: 0.2rem;
+        }
+
+        .tag-primary { background: var(--primary); color: white; }
+        .tag-success { background: var(--success); color: white; }
+        .tag-info { background: var(--info); color: white; }
+        .tag-warning { background: var(--warning); color: white; }
+
+        .favorite-btn {
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            padding: 0.2rem 0.5rem;
+            transition: transform 0.2s;
+        }
+        .favorite-btn:hover {
+            transform: scale(1.1);
+        }
+        .favorite-active {
+            color: #ef4444;
+        }
+        .favorite-inactive {
+            color: #94a3b8;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Чат */
+        .chat-container {
+            max-height: 450px;
+            overflow-y: auto;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            margin-bottom: 1rem;
+        }
+
+        .chat-message {
+            margin-bottom: 1rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-message.sent {
+            align-items: flex-end;
+        }
+
+        .chat-message.received {
+            align-items: flex-start;
+        }
+
+        .message-bubble {
+            max-width: 80%;
+            padding: 0.7rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .chat-message.sent .message-bubble {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-message.received .message-bubble {
+            background: white;
+            color: var(--gray-700);
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .message-time {
+            font-size: 0.65rem;
+            color: var(--gray-500);
+            margin-top: 0.2rem;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 0.8rem;
+            border-radius: 30px;
+            border: 1px solid var(--gray-200);
+            font-size: 0.9rem;
+        }
+
+        .new-message-indicator {
+            background: var(--danger);
+            color: white;
+            border-radius: 20px;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.7rem;
+            margin-left: 0.3rem;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Модалки */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            border-radius: 32px;
+            max-width: 500px;
+            max-height: 85vh;
+            overflow-y: auto;
+            width: 90%;
+        }
+
+        .notification-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+            z-index: 1500;
+            animation: slideIn 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            font-size: 0.85rem;
+            color: var(--gray-700);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 16px;
+            font-size: 0.9rem;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(79,70,229,0.4);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 1.2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Сертификат */
+        .certificate-card {
+            background: linear-gradient(135deg, #fff9e6, #fff0d4);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 2px solid #ffd700;
+            position: relative;
+        }
+
+        .certificate-seal {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            font-size: 3rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            .navbar { flex-wrap: wrap; }
+            .search-wrapper { order: 3; width: 100%; }
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .user-name { display: none; }
+            .container { padding: 1rem; }
+            .hero h1 { font-size: 1.3rem; }
+            .hero { padding: 1rem; }
+        }
+
+        body.dark .search-input,
+        body.dark input,
+        body.dark textarea,
+        body.dark select {
+            background: var(--gray-800);
+            border-color: var(--gray-600);
+            color: white;
+        }
+
+        body.dark .notification-toast {
+            background: var(--gray-800);
+            color: white;
+        }
+
+        body.dark .chat-container {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark .chat-message.received .message-bubble {
+            background: var(--gray-700);
+            color: white;
+        }
+
+        body.dark .stat-card {
+            background: rgba(30, 41, 59, 0.95);
+        }
+
+        body.dark .certificate-card {
+            background: linear-gradient(135deg, #2d1b4e, #1a0f2e);
+            border-color: #ffd700;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="navbar">
+        <div class="logo" onclick="setPage('home')">Study<span>Nest</span></div>
+        
+        <div class="version-toggle">
+            <button class="version-btn active" data-version="desktop" onclick="setVersion('desktop')">💻 Компьютер</button>
+            <button class="version-btn" data-version="mobile" onclick="setVersion('mobile')">📱 Телефон</button>
+        </div>
+        
+        <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="searchInput" placeholder="Поиск курсов..." onkeyup="searchCourses()">
+        </div>
+        
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        
+        <div class="nav-links" id="navLinks"></div>
+        
+        <div class="user-badge" id="userInfo"></div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu"></div>
+    <div class="container" id="appContainer"></div>
+
+    <script>
+        // Частицы
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 60; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                const size = Math.random() * 10 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = Math.random() * 15 + 5 + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particle.style.opacity = Math.random() * 0.5 + 0.2;
+                particlesContainer.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Данные
+        let users = JSON.parse(localStorage.getItem('studynest_premium_full_users')) || [
+            { id: 1, email: "teacher@example.com", fullName: "Анна Преподавательская", password: "1", role: "teacher", avatar: "👩‍🏫", level: 15, xp: 2500, rating: 4.9, achievements: ["🏆 Создатель курсов", "⭐ Эксперт"], bio: "Эксперт в веб-разработке с 10-летним опытом" },
+            { id: 2, email: "student@example.com", fullName: "Иван Студентов", password: "1", role: "student", avatar: "🎓", level: 5, xp: 850, rating: 4.5, achievements: ["🎯 Первый вход", "✅ Первый тест"], bio: "Начинающий разработчик, учусь веб-технологиям" },
+            { id: 3, email: "pro@example.com", fullName: "Екатерина Профи", password: "1", role: "student", avatar: "🔥", level: 12, xp: 2100, rating: 4.8, achievements: ["💯 Идеальный результат", "👑 Мастер курсов"], bio: "Аналитик данных, постоянно совершенствую навыки" }
+        ];
+
+        let messages = JSON.parse(localStorage.getItem('studynest_premium_full_messages')) || [
+            { id: 1, fromUserId: 2, toUserId: 1, text: "Здравствуйте! У меня вопрос по первому уроку.", createdAt: new Date(Date.now() - 86400000).toISOString(), read: true },
+            { id: 2, fromUserId: 1, toUserId: 2, text: "Здравствуйте, Иван! Конечно, задавайте вопрос, с удовольствием помогу.", createdAt: new Date(Date.now() - 86400000 + 3600000).toISOString(), read: true }
+        ];
+
+        let courses = JSON.parse(localStorage.getItem('studynest_premium_full_courses')) || [
+            { id: 1, title: "🚀 Современная веб-разработка", description: "Полный курс по созданию современных веб-сайтов: HTML, CSS, JavaScript, React, Node.js", teacherId: 1, teacherName: "Анна Преподавательская", image: "🚀", level: "Начинающий → Продвинутый", duration: "32 часа", rating: 4.9, enrolled: [2,3], students: 156 },
+            { id: 2, title: "🐍 Python для Data Science", description: "Анализ данных, Pandas, NumPy, визуализация, машинное обучение", teacherId: 1, teacherName: "Анна Преподавательская", image: "🐍", level: "Средний", duration: "40 часов", rating: 4.8, enrolled: [2,3], students: 203 },
+            { id: 3, title: "🎨 UX/UI дизайн в Figma", description: "Прототипирование, дизайн-системы, анимация интерфейсов", teacherId: 1, teacherName: "Анна Преподавательская", image: "🎨", level: "Начинающий", duration: "20 часов", rating: 4.7, enrolled: [2], students: 89 }
+        ];
+
+        let lessons = JSON.parse(localStorage.getItem('studynest_premium_full_lessons')) || [
+            { id: 1, courseId: 1, title: "Основы HTML5", content: "HTML — язык разметки. Изучим семантические теги, формы, валидацию и лучшие практики.", order: 1, comments: [], duration: "45 мин" },
+            { id: 2, courseId: 1, title: "CSS Flexbox и Grid", content: "Современные методы верстки, создание адаптивных и гибких макетов.", order: 2, comments: [], duration: "60 мин" },
+            { id: 3, courseId: 2, title: "Введение в Python", content: "Основы синтаксиса, типы данных, условные операторы, циклы и функции.", order: 1, comments: [], duration: "60 мин" }
+        ];
+
+        let tests = JSON.parse(localStorage.getItem('studynest_premium_full_tests')) || [
+            { id: 1, lessonId: 1, questions: [{ text: "Что такое HTML?", type: "single", options: ["Язык программирования", "Язык разметки", "База данных", "Операционная система"], correct: 1 }] }
+        ];
+
+        let progress = JSON.parse(localStorage.getItem('studynest_premium_full_progress')) || [];
+        let favorites = JSON.parse(localStorage.getItem('studynest_premium_full_favorites')) || [];
+        let notifications = JSON.parse(localStorage.getItem('studynest_premium_full_notifications')) || [];
+        let certificates = JSON.parse(localStorage.getItem('studynest_premium_full_certificates')) || [];
+        
+        let currentUser = JSON.parse(localStorage.getItem('studynest_premium_full_current_user')) || null;
+        let currentPage = "home";
+        let selectedCourseId = null;
+        let selectedLessonId = null;
+        let searchTerm = "";
+
+        function getUnreadCount(userId) {
+            return messages.filter(m => m.toUserId === userId && !m.read).length;
+        }
+
+        function markMessagesAsRead(userId, fromUserId = null) {
+            messages.forEach(m => {
+                if (m.toUserId === userId && (fromUserId === null || m.fromUserId === fromUserId)) {
+                    m.read = true;
+                }
+            });
+            saveAll();
+        }
+
+        function sendMessage(toUserId, text) {
+            if (!text.trim()) return;
+            messages.push({
+                id: Date.now(),
+                fromUserId: currentUser.id,
+                toUserId: toUserId,
+                text: text,
+                createdAt: new Date().toISOString(),
+                read: false
+            });
+            saveAll();
+            const recipient = users.find(u => u.id === toUserId);
+            addNotification(`📩 Новое сообщение от ${currentUser.fullName}`, "info");
+            return true;
+        }
+
+        function saveAll() {
+            localStorage.setItem('studynest_premium_full_users', JSON.stringify(users));
+            localStorage.setItem('studynest_premium_full_courses', JSON.stringify(courses));
+            localStorage.setItem('studynest_premium_full_lessons', JSON.stringify(lessons));
+            localStorage.setItem('studynest_premium_full_tests', JSON.stringify(tests));
+            localStorage.setItem('studynest_premium_full_progress', JSON.stringify(progress));
+            localStorage.setItem('studynest_premium_full_favorites', JSON.stringify(favorites));
+            localStorage.setItem('studynest_premium_full_notifications', JSON.stringify(notifications));
+            localStorage.setItem('studynest_premium_full_certificates', JSON.stringify(certificates));
+            localStorage.setItem('studynest_premium_full_messages', JSON.stringify(messages));
+            if (currentUser) localStorage.setItem('studynest_premium_full_current_user', JSON.stringify(currentUser));
+            else localStorage.removeItem('studynest_premium_full_current_user');
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'notification-toast';
+            toast.innerHTML = `✅ ${message}`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function addNotification(message, type = "success") {
+            notifications.unshift({ id: Date.now(), message, type, read: false, createdAt: new Date().toISOString() });
+            saveAll();
+            showToast(message);
+        }
+
+        function updateUserXP(userId, xpGain) {
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                user.xp = (user.xp || 0) + xpGain;
+                let newLevel = Math.floor(user.xp / 500) + 1;
+                if (newLevel > user.level) {
+                    user.level = newLevel;
+                    addNotification(`🎉 Поздравляем! Вы достигли ${user.level} уровня!`);
+                    // Добавляем достижение за новый уровень
+                    if (!user.achievements.includes(`🏅 ${user.level} уровень`)) {
+                        user.achievements.push(`🏅 ${user.level} уровень`);
+                        addNotification(`🏆 Новое достижение: ${user.level} уровень!`);
+                    }
+                }
+                saveAll();
+                if (currentUser && currentUser.id === userId) {
+                    currentUser = { ...user };
+                    delete currentUser.password;
+                    saveAll();
+                }
+            }
+        }
+
+        function checkTest(testId, lessonId, answers) {
+            const test = tests.find(t => t.id === testId);
+            let correct = 0;
+            test.questions.forEach((q, idx) => {
+                if (answers[idx] == q.correct) correct++;
+            });
+            let score = Math.round((correct / test.questions.length) * 100);
+            
+            const existing = progress.find(p => p.userId === currentUser.id && p.lessonId === lessonId);
+            if (!existing) {
+                progress.push({ userId: currentUser.id, lessonId, completed: true, score, completedAt: new Date().toISOString() });
+                updateUserXP(currentUser.id, 50 + Math.floor(score / 2));
+                addNotification(`✅ Тест пройден! Результат: ${score}%, +${50 + Math.floor(score / 2)} XP`);
+                
+                if (score === 100 && !currentUser.achievements.includes("💯 Идеальный результат")) {
+                    currentUser.achievements.push("💯 Идеальный результат");
+                    addNotification(`🏆 Достижение разблокировано: Идеальный результат!`);
+                }
+                
+                const lesson = lessons.find(l => l.id === lessonId);
+                const course = courses.find(c => c.id === lesson?.courseId);
+                const courseLessons = lessons.filter(l => l.courseId === course?.id);
+                const allCompleted = courseLessons.every(l => progress.some(p => p.userId === currentUser.id && p.lessonId === l.id));
+                if (allCompleted && !certificates.some(c => c.userId === currentUser.id && c.courseId === course.id)) {
+                    certificates.push({ id: Date.now(), userId: currentUser.id, courseId: course.id, courseTitle: course.title, date: new Date().toISOString(), score: score });
+                    addNotification(`🎓 Сертификат получен за курс "${course.title}"!`);
+                    if (!currentUser.achievements.includes("🎓 Получен сертификат")) {
+                        currentUser.achievements.push("🎓 Получен сертификат");
+                    }
+                }
+            }
+            saveAll();
+            return { score, correct, total: test.questions.length };
+        }
+
+        function isLessonCompleted(userId, lessonId) {
+            return progress.some(p => p.userId === userId && p.lessonId === lessonId && p.completed);
+        }
+
+        function getLessonScore(userId, lessonId) {
+            const p = progress.find(p => p.userId === userId && p.lessonId === lessonId);
+            return p ? p.score : null;
+        }
+
+        function searchCourses() {
+            searchTerm = document.getElementById('searchInput')?.value.toLowerCase() || "";
+            renderHome();
+        }
+
+        window.logout = function() { 
+            currentUser = null;
+            localStorage.removeItem('studynest_premium_full_current_user');
+            saveAll();
+            currentPage = "home";
+            selectedCourseId = null;
+            selectedLessonId = null;
+            searchTerm = "";
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) searchInput.value = "";
+            render();
+            showToast("👋 Вы вышли из аккаунта");
+        };
+
+        function render() {
+            if (!currentUser) { renderAuth(); return; }
+            
+            const navLinks = document.getElementById('navLinks');
+            const userInfo = document.getElementById('userInfo');
+            const unreadCount = getUnreadCount(currentUser.id);
+            
+            userInfo.innerHTML = `
+                <div class="avatar" onclick="showProfileModal()">${currentUser.avatar || '🎓'}</div>
+                <span class="user-name"><strong>${currentUser.fullName}</strong></span>
+                <span class="level-badge">Lv.${currentUser.level || 1}</span>
+                <span>${currentUser.xp || 0} XP</span>
+                <button class="nav-btn" onclick="logout()" style="background: #ef4444; color: white;">🚪</button>
+                <button class="nav-btn" onclick="toggleTheme()">🌓</button>
+                <button class="nav-btn" onclick="showNotifications()">🔔 ${notifications.filter(n => !n.read).length}</button>
+            `;
+            
+            if (currentUser.role === 'teacher') {
+                navLinks.innerHTML = `
+                    <button class="nav-btn ${currentPage === 'home' ? 'active' : ''}" onclick="setPage('home')">📚 Мои курсы</button>
+                    <button class="nav-btn ${currentPage === 'createCourse' ? 'active' : ''}" onclick="setPage('createCourse')">✨ Создать курс</button>
+                    <button class="nav-btn ${currentPage === 'chat' ? 'active' : ''}" onclick="setPage('chat')">💬 Чат ${unreadCount > 0 ? `<span class="new-message-indicator">${unreadCount}</span>` : ''}</button>
+                    <button class="nav-btn ${currentPage === 'leaderboard' ? 'active' : ''}" onclick="setPage('leaderboard')">🏆 Рейтинг</button>
+                `;
+            } else {
+                navLinks.innerHTML = `
+                    <button class="nav-btn ${currentPage === 'home' ? 'active' : ''}" onclick="setPage('home')">🏠 Курсы</button>
+                    <button class="nav-btn ${currentPage === 'favorites' ? 'active' : ''}" onclick="setPage('favorites')">❤️ Избранное</button>
+                    <button class="nav-btn ${currentPage === 'profile' ? 'active' : ''}" onclick="setPage('profile')">🎯 Прогресс</button>
+                    <button class="nav-btn ${currentPage === 'certificates' ? 'active' : ''}" onclick="setPage('certificates')">📜 Сертификаты</button>
+                    <button class="nav-btn ${currentPage === 'chat' ? 'active' : ''}" onclick="setPage('chat')">💬 Чат ${unreadCount > 0 ? `<span class="new-message-indicator">${unreadCount}</span>` : ''}</button>
+                    <button class="nav-btn ${currentPage === 'leaderboard' ? 'active' : ''}" onclick="setPage('leaderboard')">🏆 Рейтинг</button>
+                `;
+            }
+            
+            updateMobileMenu();
+            
+            if (currentPage === 'home') renderHome();
+            else if (currentPage === 'createCourse') renderCreateCourse();
+            else if (currentPage === 'profile') renderProfile();
+            else if (currentPage === 'favorites') renderFavorites();
+            else if (currentPage === 'certificates') renderCertificates();
+            else if (currentPage === 'leaderboard') renderLeaderboard();
+            else if (currentPage === 'chat') renderChat();
+            else if (currentPage === 'courseDetail') renderCourseDetail();
+            else if (currentPage === 'lessonDetail') renderLessonDetail();
+            else renderHome();
+        }
+
+        // Чат
+        function renderChat() {
+            let chatPartner = null;
+            if (currentUser.role === 'student') {
+                chatPartner = users.find(u => u.role === 'teacher');
+            } else {
+                const studentsWithChat = [...new Set(messages.filter(m => m.fromUserId === currentUser.id || m.toUserId === currentUser.id).map(m => m.fromUserId === currentUser.id ? m.toUserId : m.fromUserId))];
+                chatPartner = users.find(u => studentsWithChat.includes(u.id) && u.role === 'student');
+                if (!chatPartner && users.some(u => u.role === 'student')) {
+                    chatPartner = users.find(u => u.role === 'student');
+                }
+            }
+            
+            if (!chatPartner) {
+                document.getElementById('appContainer').innerHTML = `<div class="glass-card" style="padding: 2rem; text-align: center;">💬 Нет доступных собеседников</div>`;
+                return;
+            }
+            
+            markMessagesAsRead(currentUser.id, chatPartner.id);
+            
+            const dialog = messages.filter(m => 
+                (m.fromUserId === currentUser.id && m.toUserId === chatPartner.id) ||
+                (m.fromUserId === chatPartner.id && m.toUserId === currentUser.id)
+            ).sort((a,b) => new Date(a.createdAt) - new Date(b.createdAt));
+            
+            let chatHtml = `
+                <div class="glass-card" style="padding: 1.2rem; margin-bottom: 1rem;">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div class="avatar" style="width: 50px; height: 50px; font-size: 1.8rem;">${chatPartner.avatar}</div>
+                        <div>
+                            <h3 style="font-size: 1.2rem;">${chatPartner.fullName}</h3>
+                            <span class="tag tag-primary">${chatPartner.role === 'teacher' ? 'Преподаватель' : 'Студент'}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-container" id="chatMessages">
+            `;
+            
+            dialog.forEach(msg => {
+                const isSent = msg.fromUserId === currentUser.id;
+                chatHtml += `
+                    <div class="chat-message ${isSent ? 'sent' : 'received'}">
+                        <div class="message-bubble">${escapeHtml(msg.text)}</div>
+                        <div class="message-time">${new Date(msg.createdAt).toLocaleString()}</div>
+                    </div>
+                `;
+            });
+            
+            chatHtml += `
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Введите сообщение..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+                    <button onclick="sendChatMessage()">📤 Отправить</button>
+                </div>
+            `;
+            
+            document.getElementById('appContainer').innerHTML = chatHtml;
+            
+            const chatContainer = document.getElementById('chatMessages');
+            if (chatContainer) {
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        window.sendChatMessage = function() {
+            const input = document.getElementById('chatInput');
+            if (!input || !input.value.trim()) return;
+            
+            let chatPartner = null;
+            if (currentUser.role === 'student') {
+                chatPartner = users.find(u => u.role === 'teacher');
+            } else {
+                chatPartner = users.find(u => u.role === 'student');
+            }
+            
+            if (chatPartner) {
+                sendMessage(chatPartner.id, input.value);
+                input.value = '';
+                renderChat();
+            }
+        };
+
+        function renderAuth() {
+            const container = document.getElementById('appContainer');
+            document.getElementById('navLinks').innerHTML = '';
+            document.getElementById('userInfo').innerHTML = '';
+            document.getElementById('mobileMenu').innerHTML = '';
+            container.innerHTML = `
+                <div class="modal-content" style="margin: 2rem auto; max-width: 450px;">
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <div class="logo" style="font-size: 2.5rem;">Study<span>Nest</span></div>
+                        <p style="color: var(--gray-600); margin-top: 0.5rem;">Премиальная образовательная платформа</p>
+                    </div>
+                    <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                        <button id="showLogin" style="flex: 1;">Вход</button>
+                        <button id="showRegister" style="flex: 1; background: var(--gray-500);">Регистрация</button>
+                    </div>
+                    <div id="authForm">
+                        <div class="form-group"><label>📧 Email</label><input type="email" id="loginEmail" placeholder="student@example.com"></div>
+                        <div class="form-group"><label>🔒 Пароль</label><input type="password" id="loginPassword" placeholder="1"></div>
+                        <button onclick="login()" style="width: 100%;">🎓 Войти в StudyNest</button>
+                        <p style="text-align: center; margin-top: 1rem; font-size: 0.8rem; color: var(--gray-500);">
+                            👩‍🏫 teacher@example.com / 1 | 🎓 student@example.com / 1 | 🔥 pro@example.com / 1
+                        </p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('showLogin').onclick = () => {
+                document.getElementById('authForm').innerHTML = `
+                    <div class="form-group"><label>📧 Email</label><input id="loginEmail" type="email"></div>
+                    <div class="form-group"><label>🔒 Пароль</label><input type="password" id="loginPassword"></div>
+                    <button onclick="login()" style="width:100%">Войти</button>
+                `;
+            };
+            document.getElementById('showRegister').onclick = () => {
+                document.getElementById('authForm').innerHTML = `
+                    <div class="form-group"><label>👤 Полное имя</label><input id="regName"></div>
+                    <div class="form-group"><label>📧 Email</label><input id="regEmail" type="email"></div>
+                    <div class="form-group"><label>🔒 Пароль</label><input type="password" id="regPassword"></div>
+                    <div class="form-group"><label>🎭 Роль</label><select id="regRole"><option value="student">Студент</option><option value="teacher">Преподаватель</option></select></div>
+                    <button onclick="register()" style="width:100%">Зарегистрироваться</button>
+                `;
+            };
+        }
+
+        window.login = function() {
+            const email = document.getElementById('loginEmail')?.value;
+            const pwd = document.getElementById('loginPassword')?.value;
+            const user = users.find(u => u.email === email && u.password === pwd);
+            if (user) {
+                currentUser = { ...user };
+                delete currentUser.password;
+                saveAll();
+                render();
+                addNotification(`✨ Добро пожаловать, ${currentUser.fullName}!`);
+            } else alert("❌ Неверный email или пароль");
+        };
+
+        window.register = function() {
+            const name = document.getElementById('regName')?.value;
+            const email = document.getElementById('regEmail')?.value;
+            const pwd = document.getElementById('regPassword')?.value;
+            const role = document.getElementById('regRole')?.value;
+            if (!name || !email || !pwd) return alert("Заполните все поля");
+            if (users.find(u => u.email === email)) return alert("Email уже существует");
+            users.push({ id: Date.now(), email, fullName: name, password: pwd, role, avatar: role === 'teacher' ? '👩‍🏫' : '🎓', level: 1, xp: 0, rating: 0, achievements: ["🎯 Первый вход"], bio: "" });
+            saveAll();
+            alert("✅ Регистрация успешна! Теперь войдите.");
+            renderAuth();
+        };
+
+        window.viewCourse = (id) => { selectedCourseId = id; currentPage = 'courseDetail'; render(); };
+        window.viewLesson = (id) => { selectedLessonId = id; currentPage = 'lessonDetail'; render(); };
+        window.setPage = (page) => { 
+            currentPage = page; 
+            render();
+            document.getElementById('mobileMenu')?.classList.remove('show');
+        };
+        window.toggleTheme = () => document.body.classList.toggle('dark');
+
+        window.toggleFavorite = function(courseId, event) {
+            if (event) event.stopPropagation();
+            if (favorites.includes(courseId)) {
+                favorites = favorites.filter(id => id !== courseId);
+                addNotification(`❌ Курс удалён из избранного`, "info");
+            } else {
+                favorites.push(courseId);
+                addNotification(`❤️ Курс добавлен в избранное`, "success");
+            }
+            saveAll();
+            render();
+        };
+
+        function isFavorite(courseId) {
+            return favorites.includes(courseId);
+        }
+
+        // Адаптив
+        function setVersion(version) {
+            document.body.classList.remove('desktop', 'mobile');
+            document.body.classList.add(version);
+            document.querySelectorAll('.version-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-version') === version) {
+                    btn.classList.add('active');
+                }
+            });
+            localStorage.setItem('studynest_view_version', version);
+            document.getElementById('mobileMenu')?.classList.remove('show');
+            render();
+        }
+        
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('show');
+        }
+        
+        function updateMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const navLinks = document.getElementById('navLinks');
+            if (mobileMenu && navLinks) {
+                mobileMenu.innerHTML = navLinks.innerHTML;
+                mobileMenu.querySelectorAll('.nav-btn').forEach(btn => {
+                    const onclickAttr = btn.getAttribute('onclick');
+                    if (onclickAttr) {
+                        btn.setAttribute('onclick', onclickAttr);
+                    }
+                });
+            }
+        }
+        
+        const savedVersion = localStorage.getItem('studynest_view_version');
+        if (savedVersion && (savedVersion === 'desktop' || savedVersion === 'mobile')) {
+            setVersion(savedVersion);
+        }
+
+        function renderHome() {
+            let filtered = courses;
+            if (currentUser.role === 'teacher') filtered = courses.filter(c => c.teacherId === currentUser.id);
+            if (searchTerm) filtered = filtered.filter(c => c.title.toLowerCase().includes(searchTerm));
+            
+            let heroHtml = currentUser.role === 'student' ? `
+                <div class="hero">
+                    <h1>🎓 ${currentUser.fullName}!</h1>
+                    <p>Продолжай обучение и прокачивай навыки</p>
+                    <div class="progress-bar" style="max-width: 300px; margin: 1rem auto;">
+                        <div class="progress-fill" style="width: ${(currentUser.xp % 500) / 5}%"></div>
+                    </div>
+                    <p style="font-size: 0.85rem;">🎯 До следующего уровня: ${500 - (currentUser.xp % 500)} XP</p>
+                </div>
+            ` : `<div class="hero"><h1>✨ Панель преподавателя</h1><p>Управляйте курсами, создавайте уроки и вдохновляйте студентов</p></div>`;
+            
+            let html = heroHtml;
+            html += `<h2 style="color: white; font-size: 1.4rem;">📚 ${currentUser.role === 'teacher' ? 'Мои курсы' : 'Популярные курсы'}</h2>`;
+            html += `<div class="course-grid">`;
+            filtered.forEach(course => {
+                const lessonCount = lessons.filter(l => l.courseId === course.id).length;
+                let completedCount = currentUser.role === 'student' ? lessons.filter(l => l.courseId === course.id && isLessonCompleted(currentUser.id, l.id)).length : 0;
+                const percent = lessonCount ? (completedCount / lessonCount * 100) : 0;
+                const fav = isFavorite(course.id);
+                html += `
+                    <div class="course-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div class="course-image">${course.image}</div>
+                            <button class="favorite-btn ${fav ? 'favorite-active' : 'favorite-inactive'}" onclick="toggleFavorite(${course.id}, event)">${fav ? '❤️' : '🤍'}</button>
+                        </div>
+                        <div class="course-title" onclick="viewCourse(${course.id})">${course.title}</div>
+                        <div style="color: var(--gray-500); font-size: 0.8rem;">👩‍🏫 ${course.teacherName}</div>
+                        <div style="margin: 0.3rem 0;">★ ${course.rating} <span style="color: var(--gray-400);">(${course.students} студентов)</span></div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.3rem;">
+                            <span class="tag tag-info">${course.level}</span>
+                            <span class="tag tag-primary">⏱️ ${course.duration}</span>
+                        </div>
+                        ${currentUser.role === 'student' ? `
+                            <div class="progress-bar"><div class="progress-fill" style="width: ${percent}%"></div></div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.8rem;">
+                                <span>📖 ${completedCount}/${lessonCount} уроков</span>
+                                <span>${percent.toFixed(0)}%</span>
+                            </div>
+                        ` : ''}
+                        <div class="button-group">
+                            <button onclick="viewCourse(${course.id})" style="flex: 1;">📖 Смотреть курс</button>
+                        </div>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+            document.getElementById('appContainer').innerHTML = html;
+        }
+
+        function renderCourseDetail() {
+            const course = courses.find(c => c.id === selectedCourseId);
+            if (!course) return renderHome();
+            const courseLessons = lessons.filter(l => l.courseId === course.id).sort((a,b)=>a.order-b.order);
+            const fav = isFavorite(course.id);
+            
+            let html = `<button onclick="setPage('home')" style="margin-bottom: 1rem;">← Назад к курсам</button>`;
+            html += `<div class="glass-card" style="padding: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div style="font-size: 4rem;">${course.image}</div>
+                            <button class="favorite-btn ${fav ? 'favorite-active' : 'favorite-inactive'}" style="font-size: 2rem;" onclick="toggleFavorite(${course.id}, event)">${fav ? '❤️' : '🤍'}</button>
+                        </div>
+                        <h1 style="margin: 0.5rem 0;">${course.title}</h1>
+                        <p style="color: var(--gray-600); margin-bottom: 1rem;">${course.description}</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+                            <span class="tag tag-primary">👩‍🏫 ${course.teacherName}</span>
+                            <span class="tag tag-info">${course.level}</span>
+                            <span class="tag tag-success">⏱️ ${course.duration}</span>
+                            <span class="tag tag-warning">★ ${course.rating}</span>
+                        </div>
+                        <h3 style="margin: 1.5rem 0 1rem;">📖 Содержание курса (${courseLessons.length} уроков)</h3>`;
+            
+            courseLessons.forEach((lesson, idx) => {
+                const completed = currentUser.role === 'student' && isLessonCompleted(currentUser.id, lesson.id);
+                const score = getLessonScore(currentUser.id, lesson.id);
+                html += `<div class="course-card" style="margin-bottom: 0.8rem; cursor: pointer; padding: 1rem;" onclick="viewLesson(${lesson.id})">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <strong>${idx+1}. ${lesson.title}</strong>
+                                    <span style="color: var(--gray-400); font-size: 0.75rem; margin-left: 0.5rem;">⏱️ ${lesson.duration || '30 мин'}</span>
+                                </div>
+                                <div>${completed ? '✅' : '📘'} ${score ? `${score}%` : ''}</div>
+                            </div>
+                        </div>`;
+            });
+            
+            if (currentUser.role === 'teacher' && course.teacherId === currentUser.id) {
+                html += `<button onclick="addLessonToCourse(${course.id})" style="margin-top: 1rem;">+ Добавить урок</button>`;
+            }
+            html += `</div>`;
+            document.getElementById('appContainer').innerHTML = html;
+        }
+
+        function renderLessonDetail() {
+            const lesson = lessons.find(l => l.id === selectedLessonId);
+            if (!lesson) return setPage('home');
+            const test = tests.find(t => t.lessonId === lesson.id);
+            const completed = isLessonCompleted(currentUser.id, lesson.id);
+            const score = getLessonScore(currentUser.id, lesson.id);
+            
+            let html = `<button onclick="viewCourse(${lesson.courseId})" style="margin-bottom: 1rem;">← К курсу</button>`;
+            html += `<div class="glass-card" style="padding: 1.5rem;">
+                        <h1 style="margin-bottom: 1rem;">📖 ${lesson.title}</h1>
+                        <div style="background: var(--gray-100); padding: 1.5rem; border-radius: 20px; margin-bottom: 1rem;">
+                            <p>${lesson.content}</p>
+                        </div>`;
+            
+            if (completed) {
+                html += `<div class="tag tag-success" style="display: inline-block; margin: 0.5rem 0;">✅ Пройдено! Результат: ${score}%</div>`;
+            }
+            
+            if (test && currentUser.role === 'student' && !completed) {
+                html += `<h3 style="margin: 1rem 0;">📝 Проверочный тест</h3><div id="testArea"></div>
+                         <button onclick="submitTest(${test.id}, ${lesson.id})" style="margin-top: 1rem;">✅ Отправить ответы</button>`;
+            }
+            
+            html += `<h3 style="margin: 1.5rem 0 0.5rem;">💬 Комментарии (${(lesson.comments || []).length})</h3>
+                     <div id="commentsArea"></div>
+                     <textarea id="newComment" rows="3" placeholder="Напишите комментарий..." style="margin: 0.5rem 0;"></textarea>
+                     <button onclick="addComment(${lesson.id})">✍️ Отправить комментарий</button>
+                     </div>`;
+            document.getElementById('appContainer').innerHTML = html;
+            
+            if (test && currentUser.role === 'student' && !completed) {
+                let qHtml = '';
+                test.questions.forEach((q, idx) => {
+                    qHtml += `<div style="background: var(--gray-100); padding: 1rem; margin: 0.5rem 0; border-radius: 16px;">
+                                <strong>${idx+1}. ${q.text}</strong><br>`;
+                    if (q.type === 'single') {
+                        q.options.forEach((opt, optIdx) => {
+                            qHtml += `<label style="display: block; margin: 0.3rem 0;"><input type="radio" name="q${idx}" value="${optIdx}"> ${opt}</label><br>`;
+                        });
+                    }
+                    qHtml += `</div>`;
+                });
+                document.getElementById('testArea').innerHTML = qHtml;
+            }
+            
+            let commentsHtml = '';
+            (lesson.comments || []).forEach(c => {
+                const author = users.find(u => u.id === c.userId);
+                commentsHtml += `<div style="border-bottom: 1px solid var(--gray-200); padding: 0.8rem;">
+                                    <strong>${author?.fullName || 'Пользователь'}</strong> <span style="color: var(--gray-400); font-size: 0.75rem;">${new Date(c.createdAt).toLocaleDateString()}</span>
+                                    <p style="margin-top: 0.3rem;">${c.text}</p>
+                                </div>`;
+            });
+            document.getElementById('commentsArea').innerHTML = commentsHtml || '<p style="color: var(--gray-500);">Пока нет комментариев. Будьте первым!</p>';
+        }
+
+        window.submitTest = function(testId, lessonId) {
+            const test = tests.find(t => t.id === testId);
+            let answers = [];
+            test.questions.forEach((q, idx) => {
+                const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+                answers.push(selected ? parseInt(selected.value) : -1);
+            });
+            const result = checkTest(testId, lessonId, answers);
+            alert(`🎯 Результат: ${result.correct}/${result.total} (${result.score}%)`);
+            render();
+        };
+
+        window.addComment = function(lessonId) {
+            const text = document.getElementById('newComment')?.value;
+            if (!text) return;
+            const lesson = lessons.find(l => l.id === lessonId);
+            if (!lesson.comments) lesson.comments = [];
+            lesson.comments.push({ userId: currentUser.id, text, createdAt: new Date().toISOString() });
+            saveAll();
+            document.getElementById('newComment').value = '';
+            render();
+            addNotification("💬 Комментарий добавлен!", "success");
+        };
+
+        window.addLessonToCourse = function(courseId) {
+            const title = prompt("Название урока:");
+            if (title) {
+                lessons.push({ id: Date.now(), courseId, title, content: "Новый урок. Добавьте содержание.", videoUrl: "", order: lessons.filter(l=>l.courseId===courseId).length+1, comments: [], duration: "30 мин" });
+                saveAll();
+                render();
+                addNotification(`📖 Урок "${title}" создан!`, "success");
+            }
+        };
+
+        function renderProfile() {
+            let completedLessons = progress.filter(p => p.userId === currentUser.id).length;
+            let totalLessons = lessons.length;
+            let avgScore = progress.filter(p => p.userId === currentUser.id).reduce((sum, p) => sum + (p.score || 0), 0) / (completedLessons || 1);
+            
+            let html = `<div class="glass-card" style="padding: 1.5rem;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 5rem;">${currentUser.avatar || '🎓'}</div>
+                                <h1 style="font-size: 1.5rem;">${currentUser.fullName}</h1>
+                                <span class="level-badge" style="font-size: 0.8rem;">Уровень ${currentUser.level || 1}</span>
+                                <p style="margin: 0.5rem 0; color: var(--gray-600);">${currentUser.bio || 'Студент StudyNest'}</p>
+                            </div>
+                            <div class="stats-grid">
+                                <div class="stat-card"><div class="stat-number">${completedLessons}</div><div>Пройдено уроков</div></div>
+                                <div class="stat-card"><div class="stat-number">${totalLessons}</div><div>Всего уроков</div></div>
+                                <div class="stat-card"><div class="stat-number">${avgScore.toFixed(0)}%</div><div>Средний балл</div></div>
+                                <div class="stat-card"><div class="stat-number">${certificates.filter(c => c.userId === currentUser.id).length}</div><div>Сертификатов</div></div>
+                            </div>
+                            <div style="margin-top: 1rem;">
+                                <h3>🏆 Достижения</h3>
+                                <div>${(currentUser.achievements || []).map(a => `<span class="tag tag-primary">${a}</span>`).join('') || 'Пока нет достижений'}</div>
+                            </div>
+                            <div class="button-group" style="margin-top: 1rem;">
+                                <button onclick="showProfileModal()">✏️ Редактировать профиль</button>
+                                <button onclick="setPage('chat')" style="background: var(--info);">💬 Чат с преподавателем</button>
+                            </div>
+                        </div>`;
+            document.getElementById('appContainer').innerHTML = html;
+        }
+
+        function renderCertificates() {
+            let userCerts = certificates.filter(c => c.userId === currentUser.id);
+            let html = `<h2 style="color: white; font-size: 1.4rem;">📜 Мои сертификаты</h2><div class="course-grid">`;
+            if (userCerts.length === 0) {
+                html += `<div class="glass-card" style="padding: 2rem; text-align: center;">
+                            <div style="font-size: 3rem;">🏆</div>
+                            <h3>У вас пока нет сертификатов</h3>
+                            <p>Пройдите курсы до конца, чтобы получить сертификат!</p>
+                            <button onclick="setPage('home')">Перейти к курсам</button>
+                        </div>`;
+            } else {
+                userCerts.forEach(cert => {
+                    html += `<div class="certificate-card">
+                                <div style="font-size: 3rem;">🏅</div>
+                                <h2 style="color: var(--primary);">Сертификат</h2>
+                                <h3>${cert.courseTitle}</h3>
+                                <p>Настоящим подтверждается, что</p>
+                                <h4>${currentUser.fullName}</h4>
+                                <p>успешно завершил(а) курс с результатом <strong>${cert.score || 85}%</strong></p>
+                                <p style="margin-top: 0.5rem;">📅 ${new Date(cert.date).toLocaleDateString('ru-RU')}</p>
+                                <div class="certificate-seal">⭐</div>
+                            </div>`;
+                });
+            }
+            html += `</div>`;
+            document.getElementById('appContainer').innerHTML = html;
+        }
+
+        function renderLeaderboard() {
+            let sortedUsers = [...users].sort((a,b) => (b.xp || 0) - (a.xp || 0));
+            let html = `<h2 style="color: white; font-size: 1.4rem;">🏆 Рейтинг пользователей StudyNest</h2><div class="course-grid">`;
+            sortedUsers.forEach((user, idx) => {
+                let medal = idx === 0 ? "🥇 Золото" : idx === 1 ? "🥈 Серебро" : idx === 2 ? "🥉 Бронза" : `${idx+1}. место`;
+                html += `<div class="glass-card" style="padding: 1rem; display: flex; align-items: center; gap: 1rem;">
+                            <div style="font-size: 2.5rem;">${user.avatar || '🎓'}</div>
+                            <div style="flex: 1;">
+                                <strong style="font-size: 1rem;">${user.fullName}</strong>
+                                <div><span class="level-badge">Lv.${user.level || 1}</span> • ${user.xp || 0} XP</div>
+                                <div>⭐ Рейтинг: ${user.rating || 0}</div>
+                            </div>
+                            <div><span class="tag tag-primary">${medal}</span></div>
+                        </div>`;
+            });
+            html += `</div>`;
+            document.getElementById('appContainer').innerHTML = html;
+        }
+
+        function renderFavorites() {
+            let favCourses = courses.filter(c => favorites.includes(c.id));
+            let html = `<h2 style="color: white; font-size: 1.4rem;">❤️ Избранные курсы</h2><div class="course-grid">`;
+            if (favCourses.length === 0) {
+                html += `<div class="glass-card" style="padding: 2rem; text-align: center;">
+                            <div style="font-size: 3rem;">❤️</div>
+                            <h3>У вас пока нет избранных курсов</h3>
+                            <p>Добавляйте курсы в избранное, чтобы не потерять их!</p>
+                            <button onclick="setPage('home')">Перейти к курсам</button>
+                        </div>`;
+            } else {
+                favCourses.forEach(course => {
+                    html += `<div class="course-card" onclick="viewCourse(${course.id})">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div class="course-image">${course.image}</div>
+                                    <button class="favorite-btn favorite-active" onclick="event.stopPropagation(); toggleFavorite(${course.id}, event)">❤️</button>
+                                </div>
+                                <div class="course-title">${course.title}</div>
+                                <div style="color: var(--gray-500);">👩‍🏫 ${course.teacherName}</div>
+                                <div>★ ${course.rating}</div>
+                                <button style="margin-top: 1rem;" onclick="event.stopPropagation(); viewCourse(${course.id})">📖 Смотреть</button>
+                            </div>`;
+                });
+            }
+            html += `</div>`;
+            document.getElementById('appContainer').innerHTML = html;
+        }
+
+        function renderCreateCourse() {
+            document.getElementById('appContainer').innerHTML = `<div class="modal-content" style="margin: 1rem auto; max-width: 600px;">
+                <h2 style="margin-bottom: 1.5rem;">✨ Создать новый курс</h2>
+                <div class="form-group"><label>Название курса</label><input id="courseTitle" placeholder="Например: JavaScript с нуля"></div>
+                <div class="form-group"><label>Описание</label><textarea id="courseDesc" rows="3" placeholder="Расскажите о курсе..."></textarea></div>
+                <div class="form-group"><label>Эмодзи/иконка</label><input id="courseImage" placeholder="🚀" value="📚"></div>
+                <div class="form-group"><label>Уровень</label><select id="courseLevel"><option>Начинающий</option><option>Средний</option><option>Продвинутый</option></select></div>
+                <div class="form-group"><label>Длительность</label><input id="courseDuration" placeholder="20 часов"></div>
+                <button onclick="saveCourse()">🚀 Создать курс</button>
+                <button onclick="setPage('home')" style="margin-top: 1rem; background: gray;">Отмена</button>
+            </div>`;
+        }
+
+        window.saveCourse = function() {
+            let title = document.getElementById('courseTitle').value;
+            let desc = document.getElementById('courseDesc').value;
+            let image = document.getElementById('courseImage').value || "📚";
+            let level = document.getElementById('courseLevel').value;
+            let duration = document.getElementById('courseDuration').value;
+            if (title && desc) {
+                courses.push({ id: Date.now(), title, description: desc, teacherId: currentUser.id, teacherName: currentUser.fullName, image, level, duration, rating: 5.0, enrolled: [], students: 0 });
+                saveAll();
+                addNotification(`✨ Курс "${title}" успешно создан!`, "success");
+                setPage('home');
+            } else alert("Заполните название и описание курса");
+        };
+
+        function showProfileModal() {
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'flex';
+            modal.innerHTML = `<div class="modal-content">
+                <h2 style="margin-bottom: 1rem;">✏️ Редактировать профиль</h2>
+                <div class="form-group"><label>Имя</label><input id="editName" value="${currentUser.fullName}"></div>
+                <div class="form-group"><label>Аватар (эмодзи)</label><input id="editAvatar" value="${currentUser.avatar || '🎓'}"></div>
+                <div class="form-group"><label>О себе</label><textarea id="editBio" rows="3">${currentUser.bio || ''}</textarea></div>
+                <button onclick="updateProfile()">💾 Сохранить изменения</button>
+                <button onclick="this.closest('.modal').remove()" style="margin-top: 1rem; background: gray;">Закрыть</button>
+            </div>`;
+            document.body.appendChild(modal);
+        }
+
+        window.updateProfile = function() {
+            currentUser.fullName = document.getElementById('editName').value;
+            currentUser.avatar = document.getElementById('editAvatar').value;
+            currentUser.bio = document.getElementById('editBio').value;
+            const userInDB = users.find(u => u.id === currentUser.id);
+            if (userInDB) {
+                userInDB.fullName = currentUser.fullName;
+                userInDB.avatar = currentUser.avatar;
+                userInDB.bio = currentUser.bio;
+            }
+            saveAll();
+            document.querySelector('.modal').remove();
+            render();
+            addNotification("Профиль обновлён!", "success");
+        };
+
+        function showNotifications() {
+            const unread = notifications.filter(n => !n.read);
+            if (unread.length === 0) {
+                alert("🔔 У вас нет новых уведомлений");
+            } else {
+                alert("🔔 Уведомления:\n" + unread.map(n => n.message).join('\n'));
+            }
+            notifications.forEach(n => n.read = true);
+            saveAll();
+            render();
+        }
+
+        // Инициализация
+        render();
+    </script>
+</body>
+</html>
